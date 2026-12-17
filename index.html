@@ -1,210 +1,741 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  
 <head>
   <meta name="google-site-verification" content="LPx29eDG1K1cHxFT8U-CiZBeggdgIFGISuGzFp8J4Xs" />
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tudewise</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#05060f; --bg2:#0b0e24; --ink:#e8f1ff; --muted:#8a96b8;
-  --cyan:#2de2ff; --violet:#8b5cff; --pink:#ff4fd8; --line:rgba(120,160,255,.18);
-  --display:'Michroma','Arial Black',sans-serif;
-  --body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
-  color-scheme:dark;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;
-  background:radial-gradient(1px 1px at 15% 20%,rgba(255,255,255,.35) 1px,transparent 0) 0 0/220px 220px,
-    radial-gradient(1px 1px at 70% 65%,rgba(45,226,255,.32) 1px,transparent 0) 0 0/260px 260px,
-    var(--bg);
-  color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tudewise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Three.js for the 3D futuristic environment -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #050505;
+      --ink: #f5f5f5;
+      --muted: #b0b0b0;
+      --red: #ff1e2d;
+      --red-dark: #8a030c;
+      --white: #ffffff;
+      --line: rgba(255, 30, 45, 0.28);
+      --display: 'Michroma', 'Arial Black', sans-serif;
+      --body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      color-scheme: dark;
+    }
 
-/* background */
-#wave{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.glow{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(60rem 40rem at 15% 10%,rgba(139,92,255,.22),transparent 60%),
-             radial-gradient(50rem 35rem at 90% 80%,rgba(45,226,255,.16),transparent 60%)}
-main{position:relative;z-index:1}
-section{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+    * {
+      box-sizing: border-box;
+    }
 
-/* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.hero>*{position:relative}
-.orb{position:absolute;top:50%;right:-1rem;transform:translateY(-50%);width:min(44vw,19rem);height:auto;
-  filter:drop-shadow(0 0 36px rgba(45,226,255,.3));opacity:.85;pointer-events:none}
-.wordmark{font-family:var(--display);font-weight:400;margin:0;line-height:1;letter-spacing:.02em;
-  font-size:clamp(2.2rem,10.6vw,8.6rem);
-  background:linear-gradient(100deg,#fff 10%,var(--cyan) 45%,var(--violet) 80%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 28px rgba(45,226,255,.35));
-  animation:boot 1.4s ease-out both}
-.tag{align-self:flex-end;margin:1.2rem 0 0;font-size:clamp(1.3rem,4vw,2.6rem);font-weight:500;letter-spacing:.04em;
-  background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{align-self:flex-end;margin:1rem 0 0;max-width:30ch;text-align:right;color:var(--muted);font-size:clamp(1rem,2.4vw,1.2rem)}
-.cta{align-self:flex-end;display:inline-block;margin-top:1.5rem;padding:.7rem 1.4rem;border-radius:999px;text-decoration:none;
-  font-weight:600;border:1px solid var(--cyan);color:var(--cyan);transition:background .25s,color .25s}
-.cta:hover{background:var(--cyan);color:#05060f}
-@media (max-width:680px){.orb{opacity:.35;width:58vw;right:-2.5rem}}
-@keyframes boot{from{opacity:0;filter:blur(14px) drop-shadow(0 0 0 transparent);letter-spacing:.3em}to{opacity:1}}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
 
-/* headings */
-h2{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,3vw,1.8rem);margin:0 0 2rem;letter-spacing:.03em}
-.block{padding:5rem 1.5rem}
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
 
-/* tool */
-.tool{display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:center;text-decoration:none;
-  padding:1.8rem;border:1px solid var(--line);border-radius:1.25rem;
-  background:linear-gradient(135deg,rgba(45,226,255,.07),rgba(139,92,255,.09));
-  backdrop-filter:blur(8px);transition:border-color .25s,box-shadow .25s,transform .25s}
-.tool:hover{border-color:var(--cyan);box-shadow:0 0 40px rgba(45,226,255,.25);transform:translateY(-3px)}
-.tool .ico{width:4rem;height:4rem;border-radius:1rem;display:grid;place-items:center;
-  background:rgba(45,226,255,.12);border:1px solid var(--line);color:var(--cyan)}
-.tool h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:0 0 .25rem}
-.tool p{margin:0;color:var(--muted)}
-.go{font-weight:600;color:var(--cyan);white-space:nowrap}
+    /* Fixed 3D WebGL Canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
 
-/* founder */
-.founder{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap;padding:2rem;
-  border:1px solid var(--line);border-radius:1.25rem;background:rgba(11,14,36,.6)}
-.avatar{width:5.2rem;height:5.2rem;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:1.3rem;
-  background:conic-gradient(from 200deg,var(--cyan),var(--violet),var(--pink),var(--cyan));color:#05060f}
-.founder h3{margin:0;font-size:1.5rem;font-weight:600}
-.founder p{margin:.2rem 0 .9rem;color:var(--muted)}
-.yt{display:inline-block;text-decoration:none;font-weight:600;padding:.65rem 1.3rem;border-radius:999px;
-  background:linear-gradient(90deg,var(--cyan),var(--violet));color:#05060f;transition:box-shadow .25s}
-.yt:hover{box-shadow:0 0 28px rgba(139,92,255,.6)}
+    /* Ambient Vignette & Scanline Overlay */
+    .atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 30, 45, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(138, 3, 12, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 50%, transparent 40%, rgba(5, 5, 5, 0.88) 100%);
+    }
 
-.friends{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.friend{display:flex;gap:1.1rem;align-items:center;padding:1.5rem;
-  border:1px solid var(--line);border-radius:1.25rem;background:rgba(11,14,36,.6)}
-.friend .avatar{width:3.6rem;height:3.6rem;font-size:1rem}
-.friend h3{margin:0 0 .6rem;font-size:1.2rem;font-weight:600}
+    /* Opening Intro Splash Screen */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #1a0406 0%, #050505 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+      overflow: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
 
-footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:3rem 1.5rem 2.5rem;font-size:.95rem}
+    #intro-overlay.hidden-intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-@media (max-width:600px){
-  .tool{grid-template-columns:auto 1fr}
-  .go{grid-column:1 / -1}
-}
-@media (prefers-reduced-motion:reduce){
-  .wordmark{animation:none}.tool,.yt,.cta{transition:none}
-}
-</style>
+    .intro-stage {
+      transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+      animation: cameraFlyThrough 2.5s cubic-bezier(0.7, 0, 0.25, 1) forwards;
+    }
+
+    .intro-logo {
+      display: flex;
+      align-items: baseline;
+      font-family: var(--display);
+      font-size: clamp(2rem, 7.5vw, 5.2rem);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      transform-style: preserve-3d;
+    }
+
+    .intro-letter {
+      display: inline-block;
+      opacity: 0;
+      will-change: transform, opacity;
+      transform: translate3d(0, 18px, -180px) scale(0.75);
+      background: linear-gradient(120deg, #ffffff 10%, var(--red) 55%, #5c0007 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: letterReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .intro-letter.ai {
+      font-size: 0.5em;
+      letter-spacing: 0.08em;
+      margin-left: 0.25rem;
+      background: linear-gradient(90deg, #ffffff, var(--red));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .intro-letter:nth-child(1) { animation-delay: 0.05s; }
+    .intro-letter:nth-child(2) { animation-delay: 0.1s; }
+    .intro-letter:nth-child(3) { animation-delay: 0.15s; }
+    .intro-letter:nth-child(4) { animation-delay: 0.2s; }
+    .intro-letter:nth-child(5) { animation-delay: 0.25s; }
+    .intro-letter:nth-child(6) { animation-delay: 0.3s; }
+    .intro-letter:nth-child(7) { animation-delay: 0.35s; }
+    .intro-letter:nth-child(8) { animation-delay: 0.4s; }
+    .intro-letter:nth-child(9) { animation-delay: 0.48s; }
+
+    .intro-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 30, 45, 0.45), transparent 65%);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+      animation: flashPulse 2.5s ease-out forwards;
+    }
+
+    .intro-status {
+      position: absolute;
+      bottom: 14%;
+      font-family: var(--display);
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      color: var(--red);
+      text-transform: uppercase;
+      opacity: 0.85;
+      will-change: transform, opacity;
+      animation: statusFade 2.2s ease forwards;
+    }
+
+    @keyframes letterReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, -180px) scale(0.75);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes cameraFlyThrough {
+      0% {
+        transform: scale3d(0.95, 0.95, 1);
+        opacity: 1;
+      }
+      55% {
+        transform: scale3d(1.06, 1.06, 1);
+        opacity: 1;
+      }
+      85% {
+        transform: scale3d(6, 6, 1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale3d(11, 11, 1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes flashPulse {
+      0%, 60% { opacity: 0; }
+      82% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes statusFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      25%, 60% { opacity: 0.8; transform: translateY(0); }
+      85%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+
+    /* Main Content Layer */
+    main {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Typography Helpers */
+    .font-display {
+      font-family: var(--display);
+    }
+
+    .wordmark {
+      font-family: var(--display);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      font-size: clamp(2.4rem, 10vw, 7.6rem);
+      background: linear-gradient(105deg, #ffffff 10%, var(--red) 55%, #8a030c 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 32px rgba(255, 30, 45, 0.45));
+      display: inline-block;
+      position: relative;
+    }
+
+    /* Christmas Hat on the T of TUDEWISE */
+    .t-wrap {
+      position: relative;
+      display: inline-block;
+      background: inherit;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .santa-hat {
+      position: absolute;
+      top: -0.46em;
+      left: -0.26em;
+      width: 0.78em;
+      height: auto;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+      pointer-events: none;
+    }
+
+    .tag-gradient {
+      background: linear-gradient(90deg, #ffffff, var(--red));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Futuristic Glass Cards (Red & Black) */
+    .glass-card {
+      background: linear-gradient(135deg, rgba(24, 6, 8, 0.78), rgba(8, 8, 8, 0.88));
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(255, 30, 45, 0.8);
+      transform: translateY(-4px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 36px rgba(255, 30, 45, 0.28);
+    }
+
+    /* Black & White Coming Soon Card */
+    .bw-card {
+      background: linear-gradient(135deg, #161616, #050505);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .bw-card:hover {
+      border-color: #ffffff;
+      transform: translateY(-4px);
+      box-shadow: 0 25px 60px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Glowing Buttons (Red & Black) */
+    .btn-cyan {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid var(--red);
+      color: #ffffff;
+      background: rgba(255, 30, 45, 0.14);
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+      transition: all 0.28s ease;
+      box-shadow: 0 0 20px rgba(255, 30, 45, 0.2);
+    }
+
+    .btn-cyan:hover {
+      background: var(--red);
+      color: #050505;
+      box-shadow: 0 0 32px rgba(255, 30, 45, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .btn-gradient {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.75rem 1.6rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), #9e000c);
+      color: #ffffff;
+      transition: all 0.28s ease;
+      box-shadow: 0 0 22px rgba(255, 30, 45, 0.35);
+    }
+
+    .btn-gradient:hover {
+      box-shadow: 0 0 34px rgba(255, 30, 45, 0.75);
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    /* Avatar Ring */
+    .avatar-ring {
+      background: conic-gradient(from 200deg, var(--red), #111111, #ffffff, var(--red));
+      box-shadow: 0 0 28px rgba(255, 30, 45, 0.45);
+      color: #ffffff;
+      font-family: var(--display);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Accessible focus */
+    a:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    /* Subtle Hero Badge */
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 30, 45, 0.45);
+      background: rgba(255, 30, 45, 0.12);
+      font-family: var(--display);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      color: #ffffff;
+      backdrop-filter: blur(8px);
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+      animation: blink 1.6s infinite;
+    }
+
+    /* Festive Banner */
+    .festive-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 30, 45, 0.2), rgba(10, 10, 10, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: clamp(0.85rem, 2vw, 1.05rem);
+      font-weight: 600;
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(255, 30, 45, 0.25);
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #intro-overlay { display: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hud-dot { animation: none; }
+    }
+  </style>
 </head>
 <body>
-<canvas id="wave" aria-hidden="true"></canvas>
-<div class="glow" aria-hidden="true"></div>
 
-<main>
-  <section class="hero">
-    <svg class="orb" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="orbCore" cx="50%" cy="45%" r="60%">
-          <stop offset="0%" stop-color="#eafcff"/>
-          <stop offset="40%" stop-color="#2de2ff"/>
-          <stop offset="100%" stop-color="#8b5cff" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="80" cy="80" r="74" fill="none" stroke="rgba(120,160,255,.35)"/>
-      <circle cx="80" cy="80" r="56" fill="none" stroke="#2de2ff" opacity=".35"/>
-      <circle cx="80" cy="80" r="30" fill="url(#orbCore)"/>
-      <circle cx="80" cy="80" r="74" fill="none" stroke="#ff4fd8" stroke-width="1.4" stroke-dasharray="2 10" opacity=".8"/>
-      <circle cx="154" cy="80" r="3.2" fill="#2de2ff"/>
-      <circle cx="6" cy="80" r="2.4" fill="#ff4fd8"/>
-    </svg>
-    <h1 class="wordmark">TUDEWISE</h1>
-    <p class="tag">Your AI companion</p>
-    <p class="lede">Where you meet futuristic tools. Want to build one?</p>
-    <a class="cta" href="#tools">See our tools</a>
-  </section>
-
-  <section class="block" id="tools">
-    <h2>Our tools</h2>
-    <a class="tool" href="https://mtc2026.github.io/electroq" target="_blank" rel="noopener">
-      <span class="ico" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-      </span>
-      <span>
-        <h3>ElectroQ</h3>
-        <p>Plumbing and electric helper</p>
-      </span>
-      <span class="go">Open tool &rarr;</span>
-    </a>
-  </section>
-
-  <section class="block" id="founder">
-    <h2>Founder</h2>
-    <div class="founder">
-      <div class="avatar" aria-hidden="true">DL</div>
-      <div>
-        <h3>Darshan N Lal</h3>
-        <p>13-year-old entrepreneur and AI engineer</p>
-        <a class="yt" href="https://www.youtube.com/@DARSHANNLALofficial" target="_blank" rel="noopener">Watch on YouTube</a>
+  <!-- Animated TUDEWISE.ai Opening Splash Screen -->
+  <div id="intro-overlay" aria-label="Tudewise AI Loading Screen">
+    <div class="intro-flash" aria-hidden="true"></div>
+    <div class="intro-stage">
+      <div class="intro-logo">
+        <span class="intro-letter">T</span>
+        <span class="intro-letter">U</span>
+        <span class="intro-letter">D</span>
+        <span class="intro-letter">E</span>
+        <span class="intro-letter">W</span>
+        <span class="intro-letter">I</span>
+        <span class="intro-letter">S</span>
+        <span class="intro-letter">E</span>
+        <span class="intro-letter ai">.ai</span>
       </div>
     </div>
-  </section>
+    <div class="intro-status">Entering neural space</div>
+  </div>
 
-  <section class="block" id="friends">
-    <h2>Trusted friends</h2>
-    <div class="friends">
-      <div class="friend">
-        <div class="avatar" aria-hidden="true">S</div>
-        <div>
-          <h3>Saif</h3>
-          <a class="yt" href="https://youtube.com/@saifblocx" target="_blank" rel="noopener">Watch on YouTube</a>
+  <!-- Interactive Three.js 3D Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- Main Content -->
+  <main class="w-full max-w-6xl mx-auto px-5 sm:px-8">
+
+    <!-- Hero Section -->
+    <section class="min-h-screen min-h-[100svh] flex flex-col justify-center py-20">
+      <!-- Santa & Christmas Tree Greeting Above Wordmark -->
+      <div class="mb-6 flex flex-wrap items-center gap-4">
+        <div class="festive-banner">
+          <span class="text-2xl" aria-hidden="true">🎅🎄</span>
+          <span>Happy Christmas &amp; New Year!</span>
+        </div>
+        <span class="hud-pill">
+          <span class="hud-dot" aria-hidden="true"></span>
+          TUDEWISE.AI
+        </span>
+      </div>
+
+      <h1 class="wordmark m-0">
+        <span class="t-wrap">T
+          <!-- Christmas Hat SVG sitting on top of the T -->
+          <svg class="santa-hat" viewBox="0 0 100 80" aria-hidden="true">
+            <path d="M12 62 C 20 18, 52 6, 86 24 C 70 30, 58 40, 56 62 Z" fill="#ff1e2d" stroke="#8a030c" stroke-width="2"/>
+            <rect x="8" y="56" width="54" height="16" rx="8" fill="#ffffff"/>
+            <circle cx="88" cy="24" r="9" fill="#ffffff"/>
+          </svg>
+        </span>UDEWISE
+      </h1>
+
+      <div class="mt-6 flex flex-col items-start sm:items-end text-left sm:text-right">
+        <p class="tag-gradient font-semibold tracking-wide m-0" style="font-size:clamp(1.4rem,4vw,2.75rem);">
+          Your AI companion
+        </p>
+        <p class="mt-3 max-w-xs sm:max-w-sm text-[var(--muted)] m-0" style="font-size:clamp(1rem,2.3vw,1.25rem);">
+          Where you meet futuristic tools. Want to build one?
+        </p>
+        <a class="btn-cyan mt-8" href="#tools">
+          <span>See our tools</span>
+          <span aria-hidden="true">&darr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Tools Section (Bigger) -->
+    <section id="tools" class="py-20 sm:py-28 reveal">
+      <div class="flex items-center gap-4 mb-12">
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl tracking-wider m-0 text-white">Our tools</h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-[#ff1e2d]/70 to-transparent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8">
+        <!-- ElectroQ (Red & Black, Bigger) -->
+        <a class="glass-card p-8 sm:p-12 flex flex-col sm:flex-row sm:items-center gap-8 no-underline group"
+           href="https://mtc2026.github.io/electroq" target="_blank" rel="noopener">
+          <span class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl grid place-items-center bg-[#ff1e2d]/15 border border-[#ff1e2d]/50 text-[#ff1e2d] shadow-[0_0_28px_rgba(255,30,45,0.3)] group-hover:scale-105 transition-transform" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>
+            </svg>
+          </span>
+          <span class="flex-1">
+            <h3 class="font-display text-2xl sm:text-3xl text-white m-0 mb-2">ElectroQ</h3>
+            <p class="text-[var(--muted)] m-0 text-lg sm:text-xl">Plumbing and electric helper — smart, fast, and built to solve everyday wiring and plumbing questions.</p>
+          </span>
+          <span class="font-semibold text-[#ff1e2d] text-lg whitespace-nowrap inline-flex items-center gap-2 group-hover:translate-x-1 transition-transform">
+            Open tool <span aria-hidden="true">&rarr;</span>
+          </span>
+        </a>
+
+        <!-- New Tool Coming Soon (Black & White) -->
+        <div class="bw-card p-8 sm:p-12 flex flex-col sm:flex-row sm:items-center gap-8">
+          <span class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-2xl grid place-items-center bg-white/10 border border-white/40 text-white" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </span>
+          <span class="flex-1">
+            <span class="inline-block mb-2 px-3 py-1 rounded-full text-xs font-display tracking-widest uppercase bg-white text-black font-bold">
+              Coming Soon
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl text-white m-0 mb-2">Next AI Tool</h3>
+            <p class="text-neutral-400 m-0 text-lg sm:text-xl">Something brand new is being crafted.</p>
+          </span>
         </div>
       </div>
-      <div class="friend">
-        <div class="avatar" aria-hidden="true">J</div>
-        <div>
-          <h3>Jagath</h3>
-          <a class="yt" href="https://youtube.com/@callmejagath" target="_blank" rel="noopener">Watch on YouTube</a>
+    </section>
+
+    <!-- Founder Section (Bigger & More Detailed) -->
+    <section id="founder" class="py-20 sm:py-28 reveal">
+      <div class="flex items-center gap-4 mb-12">
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl tracking-wider m-0 text-white">Founder</h2>
+        <div class="h-px flex-1 bg-gradient-to-r from-[#ff1e2d]/70 to-transparent"></div>
+      </div>
+
+      <div class="glass-card p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center gap-8 sm:gap-10">
+        <div class="avatar-ring w-28 h-28 sm:w-36 sm:h-36 shrink-0 rounded-full grid place-items-center text-3xl sm:text-4xl font-bold" aria-hidden="true">
+          DL
+        </div>
+        <div class="flex-1">
+          <span class="inline-block mb-3 px-3.5 py-1 rounded-full text-xs font-display tracking-widest uppercase bg-[#ff1e2d]/20 border border-[#ff1e2d]/50 text-white">
+            Founder &amp; AI Builder
+          </span>
+          <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white m-0">Darshan N Lal</h3>
+          <p class="text-white/90 mt-2 mb-3 text-lg sm:text-xl font-medium">
+            13-year-old Entrepreneur &amp; AI Engineer
+          </p>
+          <p class="text-[var(--muted)] mt-0 mb-6 text-base sm:text-lg max-w-2xl leading-relaxed">
+            Passionate about building real-world AI models and futuristic tools from the ground up. Darshan N Lal creates intelligent assistants and web experiences designed to help people solve everyday problems with next-gen technology.
+          </p>
+          <a class="btn-gradient text-base sm:text-lg" href="https://www.youtube.com/@DARSHANNLALofficial" target="_blank" rel="noopener">
+            Watch on YouTube
+          </a>
         </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>&copy; TUDEWISE 2026</footer>
+  </main>
 
-<script>
-(function(){
-  var c=document.getElementById('wave'),x=c.getContext('2d'),w,h,t=0;
-  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){var d=window.devicePixelRatio||1;w=c.width=innerWidth*d;h=c.height=innerHeight*d;}
-  addEventListener('resize',size);size();
-  var cols=['45,226,255','139,92,255','255,79,216'];
-  function draw(){
-    x.clearRect(0,0,w,h);
-    for(var i=0;i<3;i++){
-      x.beginPath();
-      for(var px=0;px<=w;px+=8){
-        var n=px/w;
-        // wave starts noisy and settles into a clean tuned sine toward the right
-        var noise=(1-n)*Math.sin(px*.05+t*2+i)*.35;
-        var y=h*.72+Math.sin(px*.006+t+i*1.1)*h*.05*(0.6+i*.25)+noise*h*.04;
-        px?x.lineTo(px,y):x.moveTo(px,y);
+  <footer class="relative z-10 text-center text-[var(--muted)] py-12 px-6 text-sm tracking-widest font-display">
+    &copy; TUDEWISE 2026 &bull; Happy Christmas &amp; New Year!
+  </footer>
+
+    <script>
+    window.addEventListener('load', function () {
+      // 1. Handle TUDEWISE.ai Intro Splash Screen
+      const intro = document.getElementById('intro-overlay');
+      setTimeout(() => {
+        if (intro) intro.classList.add('hidden-intro');
+      }, 2450);
+
+      // 2. Scroll Reveal Observer
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
       }
-      x.strokeStyle='rgba('+cols[i]+','+(.5-i*.12)+')';
-      x.lineWidth=(2.2-i*.5)*(window.devicePixelRatio||1);
-      x.stroke();
-    }
-    t+=.012;
-    if(!still)requestAnimationFrame(draw);
-  }
-  draw();
-})();
-</script>
+
+      // 3. Three.js Futuristic 3D Background Scene
+      try {
+        const canvas = document.getElementById('bg-canvas');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x03040a, 0.032);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0.5, 11);
+
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.35);
+        scene.add(ambientLight);
+
+        const redLight = new THREE.PointLight(0xff1e2d, 2.8, 40);
+        redLight.position.set(6, 4, 6);
+        scene.add(redLight);
+
+        const whiteLight = new THREE.PointLight(0xffffff, 1.8, 40);
+        whiteLight.position.set(-6, -3, 5);
+        scene.add(whiteLight);
+
+        // Floating Neural Particle Field (Red, White & Dark Crimson)
+        const particleCount = 700;
+        const pPositions = new Float32Array(particleCount * 3);
+        const pColors = new Float32Array(particleCount * 3);
+        const cRed = new THREE.Color(0xff1e2d);
+        const cWhite = new THREE.Color(0xffffff);
+        const cDarkRed = new THREE.Color(0x8a030c);
+
+        for (let i = 0; i < particleCount; i++) {
+          const radius = 2.5 + Math.random() * 24;
+          const angle = Math.random() * Math.PI * 2;
+          pPositions[i * 3] = Math.cos(angle) * radius;
+          pPositions[i * 3 + 1] = Math.sin(angle) * radius * 0.7;
+          pPositions[i * 3 + 2] = (Math.random() - 0.5) * 60;
+
+          const mix = Math.random();
+          const chosen = mix < 0.45 ? cRed : mix < 0.8 ? cWhite : cDarkRed;
+          pColors[i * 3] = chosen.r;
+          pColors[i * 3 + 1] = chosen.g;
+          pColors[i * 3 + 2] = chosen.b;
+        }
+
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+
+        const pMat = new THREE.PointsMaterial({
+          size: 0.1,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.82,
+          blending: THREE.AdditiveBlending
+        });
+
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // Subtle Futuristic Dual Horizon Grids (Red & Black)
+        const gridBottom = new THREE.GridHelper(64, 40, 0xff1e2d, 0x22080a);
+        gridBottom.position.y = -5.6;
+        gridBottom.material.transparent = true;
+        gridBottom.material.opacity = 0.3;
+        scene.add(gridBottom);
+
+        const gridTop = new THREE.GridHelper(64, 40, 0xffffff, 0x1a1a1a);
+        gridTop.position.y = 7.2;
+        gridTop.material.transparent = true;
+        gridTop.material.opacity = 0.1;
+        scene.add(gridTop);
+
+        // Responsive Viewport Resize
+        function updateLayoutForViewport() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+        updateLayoutForViewport();
+        window.addEventListener('resize', updateLayoutForViewport);
+
+        // Interactive Mouse & Touch Parallax
+        let targetX = 0;
+        let targetY = 0;
+        let scrollY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+          targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches.length > 0) {
+            targetX = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
+            targetY = (e.touches[0].clientY / window.innerHeight - 0.5) * 2;
+          }
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+          scrollY = window.scrollY || 0;
+        }, { passive: true });
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const clock = new THREE.Clock();
+
+        function animate() {
+          const elapsed = clock.getElapsedTime();
+
+          if (!prefersReduced) {
+            // Move particles continuously forward toward camera
+            const positions = particles.geometry.attributes.position.array;
+            for (let i = 0; i < particleCount; i++) {
+              positions[i * 3 + 2] += 0.08;
+              if (positions[i * 3 + 2] > 16) {
+                positions[i * 3 + 2] = -44;
+              }
+            }
+            particles.geometry.attributes.position.needsUpdate = true;
+            particles.rotation.z = elapsed * 0.025;
+
+            const gridShift = (elapsed * 2.1) % (64 / 40);
+            gridBottom.position.z = gridShift;
+            gridTop.position.z = gridShift;
+
+            // Smooth camera parallax + scroll depth
+            const scrollFactor = scrollY * 0.0022;
+            camera.position.x += (targetX * 1.4 - camera.position.x) * 0.04;
+            camera.position.y += (-targetY * 0.9 + 0.4 - scrollFactor - camera.position.y) * 0.04;
+            camera.lookAt(0, -scrollFactor * 0.5, -10);
+          }
+
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate);
+        }
+
+        animate();
+      } catch (err) {
+        console.error('Three.js initialization error:', err);
+      }
+    });
+  </script>
 </body>
 </html>
